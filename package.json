@@ -1,0 +1,47 @@
+{
+  "name": "Yunin_ERP",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build"
+  },
+  "dependencies": {
+    "@googlemaps/js-api-loader": "^1.15.1",
+    "@he-tree/vue": "^2.2.0",
+    "@vuepic/vue-datepicker": "^3.5.2",
+    "@vueup/vue-quill": "^1.1.0",
+    "@vueuse/core": "^9.12.0",
+    "axios": "^1.1.2",
+    "core-js": "^3.8.3",
+    "dayjs": "^1.11.6",
+    "pinia": "^2.0.23",
+    "quill-image-drop-module": "^1.0.3",
+    "quill-image-resize-module": "^3.0.0",
+    "unhead": "^1.1.27",
+    "v-idle-3": "^0.3.14",
+    "vee-validate": "^4.7.1",
+    "vue": "^3.2.13",
+    "vue-cal": "^4.8.0",
+    "vue-meta": "^3.0.0-alpha.7",
+    "vue-router": "^4.0.3",
+    "vue3-organization-chart": "^1.9.4",
+    "vuedraggable": "^4.1.0",
+    "yup": "^0.32.11"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-router": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "naive-ui": "^2.34.1",
+    "quill-image-extend-module": "^1.1.2",
+    "sass": "^1.32.7",
+    "sass-loader": "^12.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}

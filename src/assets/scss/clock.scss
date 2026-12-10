@@ -1,0 +1,367 @@
+@import "_parameter.scss";
+.clock_box {
+    & > .time {
+        text-align: center;
+        color: $C_DARK_NAV;
+        display: grid;
+        padding: 2.5rem 0;
+
+        @include rwd1439 {
+            padding: 3rem 0 2rem 0;
+        }
+
+        @include rwd767 {
+            padding: 1.5rem 0;
+        }
+        p {
+            font-size: 1.5rem;
+
+            @include rwd767 {
+                font-size: 1rem;
+            }
+        }
+        h2,
+        h2 b {
+            font-size: 105px;
+            font-weight: bolder;
+
+            @include rwd1279 {
+                font-size: 90px;
+            }
+
+            @include rwd767 {
+                font-size: 60px;
+            }
+        }
+    }
+    .punch_box {
+        font-size: $F18;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0 170px;
+
+        @include rwd1439 {
+            gap: 0;
+            justify-content: space-around;
+        }
+
+        @include rwd1279 {
+            font-size: 1rem;
+        }
+
+        @include rwd767 {
+            flex-flow: column;
+            gap: 64px 0;
+            font-size: $F14;
+        }
+
+        .punch {
+            width: 416px;
+            padding: 1rem;
+            background: #fff;
+            border-radius: 2rem;
+            box-shadow: 0 0 20px rgba(#000, 0.2);
+
+            @include rwd1279 {
+                width: 375px;
+            }
+
+            @include rwd1200 {
+                width: 345px;
+            }
+
+            @include rwd1023 {
+                width: 320px;
+            }
+
+            @include rwd767 {
+                width: 100%;
+                display: flex;
+                position: relative;
+                padding: 1rem 1rem calc(1.5rem + 24px) 1rem;
+                box-shadow: 0 0 10px rgba(#000, 0.1);
+                align-items: center;
+            }
+            > span {
+                border-radius: 2rem;
+                aspect-ratio: 384 / 200;
+                display: block;
+                background: url("@/assets/img/clock/am.jpg") no-repeat center;
+                background-size: cover;
+                margin: 0 0 1rem 0;
+
+                @include rwd767 {
+                    background: url("@/assets/img/clock/am_m.jpg") no-repeat center;
+                    background-size: cover;
+                    aspect-ratio: 1 / 1;
+                    width: 60px;
+                    border-radius: 50%;
+                    flex-shrink: 0;
+                    margin: 0;
+                }
+            }
+            .info {
+                background: $C_LIGHT_BG;
+                border-radius: 2rem;
+                padding: 1.5rem 1.5rem 3.5rem 1.5rem;
+
+                @include rwd767 {
+                    padding: 0 0 0 1rem;
+                    background: none;
+                    width: 100%;
+                }
+                .title {
+                    color: $C_FOCUS;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    span {
+                        font-size: 1rem;
+                        background: #d6f1e4;
+                        color: $C_BTN_GREEN;
+                        padding: 6px 10px;
+                        border-radius: 0.25rem;
+                        &.error {
+                            color: $C_RED;
+                            background: #ffe3e0;
+                        }
+                    }
+                }
+
+                .time {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-end;
+                    padding: 1rem 0 0 0;
+
+                    @include rwd767 {
+                        padding: 0.75rem 0 0 0;
+                    }
+
+                    div {
+                        display: grid;
+                        gap: 1rem 0;
+
+                        @include rwd767 {
+                            gap: 0.75rem 0;
+                        }
+                    }
+                    > p {
+                        font-size: 2rem;
+                        font-weight: bolder;
+                        b {
+                            margin: 0 -0.5rem;
+                        }
+                    }
+                }
+            }
+
+            button {
+                width: 240px;
+                height: 60px;
+                border-radius: 30px;
+                color: #fff;
+                background: rgb(122, 248, 248);
+                background: -moz-linear-gradient(top, rgba(122, 248, 248, 1) 0%, rgba(24, 191, 191, 1) 100%);
+                background: -webkit-linear-gradient(top, rgba(122, 248, 248, 1) 0%, rgba(24, 191, 191, 1) 100%);
+                background: linear-gradient(to bottom, rgba(122, 248, 248, 1) 0%, rgba(24, 191, 191, 1) 100%);
+                filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7af8f8', endColorstr='#18bfbf',GradientType=0 ); /* IE6-9 */
+                border: none;
+                font-size: 1.25rem;
+                letter-spacing: 0.5rem;
+                margin: -30px auto 0 auto;
+                display: table;
+                box-shadow: 0 5px 20px rgba(#18bfbf, 0.25);
+                cursor: pointer;
+                transition: box-shadow 0.15s ease-out;
+
+                &:hover {
+                    box-shadow: 0 5px 5px rgba(#18bfbf, 0.5), 0 0px 15px rgba(#18bfbf, 0.75) inset;
+                }
+
+                &:active {
+                    box-shadow: 0 5px 5px rgba(#18bfbf, 0.5), 0 0px 20px rgba(#18bfbf, 1) inset,
+                        0 0px 20px rgba(#18bfbf, 1) inset;
+                    -webkit-filter: brightness(0.95);
+                }
+
+                @include rwd767 {
+                    position: absolute;
+                    bottom: -24px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    height: 48px;
+                    font-size: $F14;
+                }
+            }
+
+            &.pm {
+                > span {
+                    background: url("@/assets/img/clock/pm.jpg") no-repeat center;
+                    background-size: cover;
+
+                    @include rwd767 {
+                        background: url("@/assets/img/clock/pm_m.jpg") no-repeat center;
+                        background-size: cover;
+                    }
+                }
+                .info {
+                    .title {
+                        color: #ed7569;
+                    }
+                }
+
+                button {
+                    background: rgb(252, 196, 159);
+                    background: -moz-linear-gradient(top, rgba(252, 196, 159, 1) 0%, rgba(241, 111, 25, 1) 100%);
+                    background: -webkit-linear-gradient(top, rgba(252, 196, 159, 1) 0%, rgba(241, 111, 25, 1) 100%);
+                    background: linear-gradient(to bottom, rgba(252, 196, 159, 1) 0%, rgba(241, 111, 25, 1) 100%);
+                    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcc49f', endColorstr='#f16f19',GradientType=0 ); /* IE6-9 */
+                    box-shadow: 0 5px 20px rgba(#f16f19, 0.25);
+
+                    &:hover {
+                        box-shadow: 0 5px 5px rgba(#f16f19, 0.5), 0 0px 15px rgba(#f16f19, 0.75) inset;
+                    }
+
+                    &:active {
+                        box-shadow: 0 5px 5px rgba(#f16f19, 0.5), 0 0px 20px rgba(#f16f19, 1) inset,
+                            0 0px 20px rgba(#f16f19, 1) inset;
+                    }
+                }
+            }
+        }
+    }
+}
+.clock_jump {
+    text-align: center;
+    .clock_main {
+        display: flex;
+        flex-flow: column;
+        height: 100%;
+        .clock_big {
+            color: $C_FOCUS;
+            font-size: $F28;
+            font-weight: bolder;
+            letter-spacing: 1px;
+
+            img {
+                width: 4rem;
+                margin: 0 0 1rem 0;
+            }
+        }
+        .info {
+            display: flex;
+            flex-flow: column;
+            gap: 1rem 0;
+            margin: 0 0 2rem 0;
+
+            .text {
+                padding: 2rem 0 1rem 0;
+                font-size: $F18;
+                line-height: 1.5;
+            }
+
+            .data,
+            .time {
+                color: $C_MAIN_FONT_DEEP;
+                font-size: $F18;
+            }
+
+            .time {
+                font-size: 3rem;
+                font-weight: bolder;
+            }
+        }
+        .btn_box {
+            .btn {
+                max-width: 240px;
+                svg {
+                    width: 1rem;
+                }
+            }
+        }
+
+        .select_box{
+            width: 100%;
+            margin: 0 0 1rem;
+        }
+
+        .textarea_box{
+            width: 100%;
+            margin: 0 0 1rem;
+
+            textarea{
+                height: 55px;
+            }
+        }
+
+        .or{
+            position: relative;
+            width: 100%;
+            display: flex;
+            padding: 2rem 0;
+
+            &::before{
+                content: "";
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 100%;
+                height: 1px;
+                background: #707070;
+                z-index: 1;
+            }
+
+            &::after{
+                content: "或";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                background: #fff;
+                transform: translate(-50%,-50%);
+                z-index: 2;
+                padding: 0 1rem;
+            }
+        }
+    }
+
+    &.abnormal {
+        .clock_main {
+            .clock_big {
+                color: $C_RED;
+            }
+            .img {
+                position: relative;
+                margin: 0 0 1rem 0;
+                img {
+                    margin: 0;
+                    &.mark {
+                        position: absolute;
+                        left: 50%;
+                        top: 50%;
+                        transform: translate(-50%, -50%);
+                        width: auto;
+                        height: 2rem;
+                    }
+
+                    &.bg {
+                        animation: rotate;
+                        animation-duration: 10s;
+                        animation-iteration-count: infinite;
+                        animation-timing-function: linear;
+
+                        @keyframes rotate {
+                            from {
+                                transform: rotate(0);
+                            }
+                            to {
+                                transform: rotate(360deg);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,445 @@
+.announcement *{
+  word-break: break-all;
+}
+.announcement p,
+.announcement ol,
+.announcement ul:not(.announcement_info),
+.announcement pre,
+.announcement blockquote,
+.announcement h1,
+.announcement h2,
+.announcement h3,
+.announcement h4,
+.announcement h5,
+.announcement h6 {
+  margin: 0;
+  padding: 0;
+  counter-reset: list-1 list-2 list-3 list-4 list-5 list-6 list-7 list-8 list-9;
+}
+.announcement ol,
+.announcement ul:not(.announcement_info) {
+  padding-left: 1.5em;
+}
+.announcement ol > li,
+.announcement ul:not(.announcement_info) > li {
+  list-style-type: none;
+}
+.announcement ul:not(.announcement_info) > li::before {
+  content: '\2022';
+}
+.announcement ul:not(.announcement_info)[data-checked=true],
+.announcement ul:not(.announcement_info)[data-checked=false] {
+  pointer-events: none;
+}
+.announcement ul:not(.announcement_info)[data-checked=true] > li *,
+.announcement ul:not(.announcement_info)[data-checked=false] > li * {
+  pointer-events: all;
+}
+.announcement ul:not(.announcement_info)[data-checked=true] > li::before,
+.announcement ul:not(.announcement_info)[data-checked=false] > li::before {
+  color: #777;
+  cursor: pointer;
+  pointer-events: all;
+}
+.announcement ul:not(.announcement_info)[data-checked=true] > li::before {
+  content: '\2611';
+}
+.announcement ul:not(.announcement_info)[data-checked=false] > li::before {
+  content: '\2610';
+}
+.announcement li::before {
+  display: inline-block;
+  white-space: nowrap;
+  width: 1.2em;
+}
+.announcement li:not(.ql-direction-rtl)::before {
+  margin-left: -1.5em;
+  margin-right: 0.3em;
+  text-align: right;
+}
+.announcement li.ql-direction-rtl::before {
+  margin-left: 0.3em;
+  margin-right: -1.5em;
+}
+.announcement ol li:not(.ql-direction-rtl),
+.announcement ul:not(.announcement_info) li:not(.ql-direction-rtl) {
+  padding-left: 1.5em;
+}
+.announcement ol li.ql-direction-rtl,
+.announcement ul:not(.announcement_info) li.ql-direction-rtl {
+  padding-right: 1.5em;
+}
+.announcement ol li {
+  counter-reset: list-1 list-2 list-3 list-4 list-5 list-6 list-7 list-8 list-9;
+  counter-increment: list-0;
+}
+.announcement ol li:before {
+  content: counter(list-0, decimal) '. ';
+}
+.announcement ol li.ql-indent-1 {
+  counter-increment: list-1;
+}
+.announcement ol li.ql-indent-1:before {
+  content: counter(list-1, lower-alpha) '. ';
+}
+.announcement ol li.ql-indent-1 {
+  counter-reset: list-2 list-3 list-4 list-5 list-6 list-7 list-8 list-9;
+}
+.announcement ol li.ql-indent-2 {
+  counter-increment: list-2;
+}
+.announcement ol li.ql-indent-2:before {
+  content: counter(list-2, lower-roman) '. ';
+}
+.announcement ol li.ql-indent-2 {
+  counter-reset: list-3 list-4 list-5 list-6 list-7 list-8 list-9;
+}
+.announcement ol li.ql-indent-3 {
+  counter-increment: list-3;
+}
+.announcement ol li.ql-indent-3:before {
+  content: counter(list-3, decimal) '. ';
+}
+.announcement ol li.ql-indent-3 {
+  counter-reset: list-4 list-5 list-6 list-7 list-8 list-9;
+}
+.announcement ol li.ql-indent-4 {
+  counter-increment: list-4;
+}
+.announcement ol li.ql-indent-4:before {
+  content: counter(list-4, lower-alpha) '. ';
+}
+.announcement ol li.ql-indent-4 {
+  counter-reset: list-5 list-6 list-7 list-8 list-9;
+}
+.announcement ol li.ql-indent-5 {
+  counter-increment: list-5;
+}
+.announcement ol li.ql-indent-5:before {
+  content: counter(list-5, lower-roman) '. ';
+}
+.announcement ol li.ql-indent-5 {
+  counter-reset: list-6 list-7 list-8 list-9;
+}
+.announcement ol li.ql-indent-6 {
+  counter-increment: list-6;
+}
+.announcement ol li.ql-indent-6:before {
+  content: counter(list-6, decimal) '. ';
+}
+.announcement ol li.ql-indent-6 {
+  counter-reset: list-7 list-8 list-9;
+}
+.announcement ol li.ql-indent-7 {
+  counter-increment: list-7;
+}
+.announcement ol li.ql-indent-7:before {
+  content: counter(list-7, lower-alpha) '. ';
+}
+.announcement ol li.ql-indent-7 {
+  counter-reset: list-8 list-9;
+}
+.announcement ol li.ql-indent-8 {
+  counter-increment: list-8;
+}
+.announcement ol li.ql-indent-8:before {
+  content: counter(list-8, lower-roman) '. ';
+}
+.announcement ol li.ql-indent-8 {
+  counter-reset: list-9;
+}
+.announcement ol li.ql-indent-9 {
+  counter-increment: list-9;
+}
+.announcement ol li.ql-indent-9:before {
+  content: counter(list-9, decimal) '. ';
+}
+.announcement .ql-indent-1:not(.ql-direction-rtl) {
+  padding-left: 3em;
+}
+.announcement li.ql-indent-1:not(.ql-direction-rtl) {
+  padding-left: 4.5em;
+}
+.announcement .ql-indent-1.ql-direction-rtl.ql-align-right {
+  padding-right: 3em;
+}
+.announcement li.ql-indent-1.ql-direction-rtl.ql-align-right {
+  padding-right: 4.5em;
+}
+.announcement .ql-indent-2:not(.ql-direction-rtl) {
+  padding-left: 6em;
+}
+.announcement li.ql-indent-2:not(.ql-direction-rtl) {
+  padding-left: 7.5em;
+}
+.announcement .ql-indent-2.ql-direction-rtl.ql-align-right {
+  padding-right: 6em;
+}
+.announcement li.ql-indent-2.ql-direction-rtl.ql-align-right {
+  padding-right: 7.5em;
+}
+.announcement .ql-indent-3:not(.ql-direction-rtl) {
+  padding-left: 9em;
+}
+.announcement li.ql-indent-3:not(.ql-direction-rtl) {
+  padding-left: 10.5em;
+}
+.announcement .ql-indent-3.ql-direction-rtl.ql-align-right {
+  padding-right: 9em;
+}
+.announcement li.ql-indent-3.ql-direction-rtl.ql-align-right {
+  padding-right: 10.5em;
+}
+.announcement .ql-indent-4:not(.ql-direction-rtl) {
+  padding-left: 12em;
+}
+.announcement li.ql-indent-4:not(.ql-direction-rtl) {
+  padding-left: 13.5em;
+}
+.announcement .ql-indent-4.ql-direction-rtl.ql-align-right {
+  padding-right: 12em;
+}
+.announcement li.ql-indent-4.ql-direction-rtl.ql-align-right {
+  padding-right: 13.5em;
+}
+.announcement .ql-indent-5:not(.ql-direction-rtl) {
+  padding-left: 15em;
+}
+.announcement li.ql-indent-5:not(.ql-direction-rtl) {
+  padding-left: 16.5em;
+}
+.announcement .ql-indent-5.ql-direction-rtl.ql-align-right {
+  padding-right: 15em;
+}
+.announcement li.ql-indent-5.ql-direction-rtl.ql-align-right {
+  padding-right: 16.5em;
+}
+.announcement .ql-indent-6:not(.ql-direction-rtl) {
+  padding-left: 18em;
+}
+.announcement li.ql-indent-6:not(.ql-direction-rtl) {
+  padding-left: 19.5em;
+}
+.announcement .ql-indent-6.ql-direction-rtl.ql-align-right {
+  padding-right: 18em;
+}
+.announcement li.ql-indent-6.ql-direction-rtl.ql-align-right {
+  padding-right: 19.5em;
+}
+.announcement .ql-indent-7:not(.ql-direction-rtl) {
+  padding-left: 21em;
+}
+.announcement li.ql-indent-7:not(.ql-direction-rtl) {
+  padding-left: 22.5em;
+}
+.announcement .ql-indent-7.ql-direction-rtl.ql-align-right {
+  padding-right: 21em;
+}
+.announcement li.ql-indent-7.ql-direction-rtl.ql-align-right {
+  padding-right: 22.5em;
+}
+.announcement .ql-indent-8:not(.ql-direction-rtl) {
+  padding-left: 24em;
+}
+.announcement li.ql-indent-8:not(.ql-direction-rtl) {
+  padding-left: 25.5em;
+}
+.announcement .ql-indent-8.ql-direction-rtl.ql-align-right {
+  padding-right: 24em;
+}
+.announcement li.ql-indent-8.ql-direction-rtl.ql-align-right {
+  padding-right: 25.5em;
+}
+.announcement .ql-indent-9:not(.ql-direction-rtl) {
+  padding-left: 27em;
+}
+.announcement li.ql-indent-9:not(.ql-direction-rtl) {
+  padding-left: 28.5em;
+}
+.announcement .ql-indent-9.ql-direction-rtl.ql-align-right {
+  padding-right: 27em;
+}
+.announcement li.ql-indent-9.ql-direction-rtl.ql-align-right {
+  padding-right: 28.5em;
+}
+.announcement .ql-video {
+  display: block;
+  max-width: 100%;
+}
+.announcement .ql-video.ql-align-center {
+  margin: 0 auto;
+}
+.announcement .ql-video.ql-align-right {
+  margin: 0 0 0 auto;
+}
+.announcement .ql-bg-black {
+  background-color: #000;
+}
+.announcement .ql-bg-red {
+  background-color: #e60000;
+}
+.announcement .ql-bg-orange {
+  background-color: #f90;
+}
+.announcement .ql-bg-yellow {
+  background-color: #ff0;
+}
+.announcement .ql-bg-green {
+  background-color: #008a00;
+}
+.announcement .ql-bg-blue {
+  background-color: #06c;
+}
+.announcement .ql-bg-purple {
+  background-color: #93f;
+}
+.announcement .ql-color-white {
+  color: #fff;
+}
+.announcement .ql-color-red {
+  color: #e60000;
+}
+.announcement .ql-color-orange {
+  color: #f90;
+}
+.announcement .ql-color-yellow {
+  color: #ff0;
+}
+.announcement .ql-color-green {
+  color: #008a00;
+}
+.announcement .ql-color-blue {
+  color: #06c;
+}
+.announcement .ql-color-purple {
+  color: #93f;
+}
+.announcement .ql-font-serif {
+  font-family: Georgia, Times New Roman, serif;
+}
+.announcement .ql-font-monospace {
+  font-family: Monaco, Courier New, monospace;
+}
+.announcement .ql-size-small {
+  font-size: 0.75em;
+}
+.announcement .ql-size-large {
+  font-size: 1.5em;
+}
+.announcement .ql-size-huge {
+  font-size: 2.5em;
+}
+.announcement .ql-direction-rtl {
+  direction: rtl;
+  text-align: inherit;
+}
+.announcement .ql-align-center {
+  text-align: center;
+}
+.announcement .ql-align-justify {
+  text-align: justify;
+}
+.announcement .ql-align-right {
+  text-align: right;
+}
+.announcement.ql-blank::before {
+  color: rgba(0,0,0,0.6);
+  content: attr(data-placeholder);
+  font-style: italic;
+  left: 15px;
+  pointer-events: none;
+  position: absolute;
+  right: 15px;
+}
+
+.announcement img{
+  width: auto;
+  max-width: 100%
+}
+
+.announcement strong{
+  font-weight: bold;
+}
+
+.announcement u{
+  text-decoration: underline;
+}
+
+.announcement blockquote {
+  border-left: 4px solid #ccc;
+  margin-bottom: 5px;
+  margin-top: 5px;
+  padding-left: 16px;
+}
+
+.announcement pre{
+  margin: 1em 0px;
+}
+
+.announcement h1{
+  font-size: 2em;
+  font-weight: bold;
+}
+
+.announcement h2{
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.announcement h3{
+  font-size: 1.17em;
+  font-weight: bold;
+}
+
+.announcement h4{
+  font-weight: bold;
+}
+
+.announcement h5{
+  font-size: 0.83em;
+  font-weight: bold;
+}
+
+.announcement h6{
+  font-size: 0.67em;
+  font-weight: bold;
+}
+
+.announcement sub{
+  vertical-align: sub;
+  font-size: smaller;
+}
+
+.announcement sup{
+  vertical-align: super;
+  font-size: smaller;
+}
+
+.announcement pre.ql-syntax {
+  background-color: #23241f;
+  color: #f8f8f2;
+  overflow: visible;
+}
+
+.announcement a{
+  color: #18bfbf;
+  text-decoration: underline;
+}
+
+.announcement s{
+  text-decoration: line-through;
+}
+
+.ql-editing{
+  left: 0 !important;
+  top: 0 !important;
+  transform: translateY(calc(-100% - 1.5px)) !important;
+}
+
+.ql-editing::before{
+  content: "請輸入連結" !important;
+}
+
+.ql-editing .ql-action::after{
+  content: "儲存" !important;
+} 

@@ -1,0 +1,262 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&display=swap");
+
+$F12: 0.75rem;
+$F13: 0.8125rem;
+$F14: 0.875rem;
+$F15: 0.9375rem;
+$F16: 1rem;
+$F17: 1.0625rem;
+$F18: 1.125rem;
+$F19: 1.1875rem;
+$F20: 1.25rem;
+$F21: 1.3125rem;
+$F22: 1.375rem;
+$F23: 1.4375rem;
+$F24: 1.5rem;
+$F25: 1.5625rem;
+$F26: 1.625rem;
+$F27: 1.6875rem;
+$F28: 1.75rem;
+$F29: 1.8125rem;
+$F30: 1.875rem;
+$F32: 2rem;
+$F35: 2.1875rem;
+$F40: 2.5rem;
+$F48: 3rem;
+$F64: 4rem;
+
+$FR: "Noto Sans TC", sans-serif;
+
+$C_LIGHT_BG: #fafafa;
+$C_DARK_BG: #f3f6fb;
+$C_DARK_NAV: #425474;
+$C_DARK_NAV_DEEP: #2d3f60;
+
+$C_MAIN_FONT: #707070;
+$C_FOCUS_L2: #ceffff;
+$C_FOCUS_L1: #b4f3f3;
+$C_FOCUS: #18bfbf;
+$C_FOCUS_DEEP: #0d9b9b;
+$C_MAIN_FONT_DEEP: #404040;
+$C_MAIN_FONT_HREF: #7d7d7d;
+$C_BTN_GREEN: #09a137;
+$C_BTN_YELLOW: #ffcb27;
+$C_RED: #c54757;
+$C_RED_L1: #ffe3e0;
+
+$C_OUT: #ed7569;
+
+$C_GRAY: #eef0f2;
+$C_GRAY_D1: #dddddd;
+$C_GRAY_D2: #909090;
+
+$C_PURPLE_L1: #d8d7f7;
+$C_PURPLE: #6768ab;
+$C_PURPLE_D1: #523f90;
+
+$tr_c: color 0.3s ease-out;
+$tr_o: opacity 0.3s ease-out;
+$tr_tr: transform 0.3s ease-out;
+$tr_bg: background 0.3s ease-out;
+
+$W_XLG: 1600px;
+$W_LG: 1439px;
+$W_MD: 1279px;
+$W_MDD: 1200px;
+$W_MDS: 1023px; //進手機版本
+$W_M: 900px;
+$W_SM: 767px;
+$W_XS: 576px;
+$W_XMS: 450px;
+$W_XXS: 374px;
+$W_XXXS: 320px;
+
+@mixin rwd1599 {
+  @media screen and (max-width: $W_XLG) {
+    @content;
+  }
+}
+
+@mixin rwd1439 {
+  @media screen and (max-width: $W_LG) {
+    @content;
+  }
+}
+
+@mixin rwd1279 {
+  @media screen and (max-width: $W_MD) {
+    @content;
+  }
+}
+
+@mixin rwd1200 {
+  @media screen and (max-width: $W_MDD) {
+    @content;
+  }
+}
+
+@mixin rwd1023 {
+  @media screen and (max-width: $W_MDS) {
+    @content;
+  }
+}
+
+@mixin rwd900 {
+  @media screen and (max-width: $W_M) {
+    @content;
+  }
+}
+
+@mixin rwd767 {
+  @media screen and (max-width: $W_SM) {
+    @content;
+  }
+}
+
+@mixin rwd576 {
+  @media screen and (max-width: $W_XS) {
+    @content;
+  }
+}
+
+@mixin rwd450 {
+  @media screen and (max-width: $W_XMS) {
+    @content;
+  }
+}
+
+@mixin rwd374 {
+  @media screen and (max-width: $W_XXS) {
+    @content;
+  }
+}
+
+@mixin rwd320 {
+  @media screen and (max-width: $W_XXXS) {
+    @content;
+  }
+}
+
+// -------
+.c_red {
+  color: $C_RED;
+}
+
+.c_focus {
+  color: $C_FOCUS;
+}
+
+// -------
+
+.mt_2rem {
+  margin-top: 2rem;
+}
+
+.mr_0d5rem {
+  margin-right: 0.5rem;
+}
+
+.mb_3d75 {
+  margin-bottom: 3.75rem;
+}
+
+// -------
+.posr {
+  position: relative;
+}
+
+// --------
+
+.d_flex {
+  display: flex;
+}
+
+.flex_column {
+  flex-direction: column;
+}
+
+.flex_wrap {
+  flex-wrap: wrap;
+}
+
+.flex_nowrap {
+  flex-wrap: nowrap;
+}
+
+.aifs {
+  align-items: flex-start;
+}
+
+.asfs {
+  align-self: flex-start;
+}
+
+// -------
+
+.w_fit_mob100 {
+  min-width: fit-content !important;
+  min-width: -webkit-fill-available !important;
+
+  @include rwd1023 {
+    width: 100% !important;
+  }
+}
+
+.ws_nowrap {
+  white-space: nowrap;
+}
+
+// -------
+.before_none {
+  &::before {
+    display: none;
+  }
+}
+
+.overflow_x {
+  overflow-x: scroll;
+}
+
+// -------
+%shadow1 {
+  box-shadow: 0px 0px 15px 0px rgba(#000, 0.1);
+
+  @include rwd1023 {
+    box-shadow: 0px 0px 10px 0px rgba(#000, 0.1);
+  }
+}
+
+%title_base_size {
+  font-size: $F18;
+  font-weight: 500;
+
+  @include rwd1279 {
+    font-size: $F17;
+  }
+
+  @include rwd1023 {
+    font-size: $F16;
+  }
+}
+
+// 100% — FF
+// 95% — F2
+// 90% — E6
+// 85% — D9
+// 80% — CC
+// 75% — BF
+// 70% — B3
+// 65% — A6
+// 60% — 99
+// 55% — 8C
+// 50% — 80
+// 45% — 73
+// 40% — 66
+// 35% — 59
+// 30% — 4D
+// 25% — 40
+// 20% — 33
+// 15% — 26
+// 10% — 1A
+// 5% — 0D
+// 0% — 00

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="17.751" height="24" viewBox="0 0 17.751 24">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="矩形_5592" data-name="矩形 5592" width="17.751" height="24" fill="#18bfbf"/>
+    </clipPath>
+  </defs>
+  <g id="组_4296" data-name="组 4296" transform="translate(0 0)">
+    <g id="组_4295" data-name="组 4295" transform="translate(0 0)" clip-path="url(#clip-path)">
+      <path id="路径_6075" data-name="路径 6075" d="M8.875,0S6.456,3.233,0,3.233V14.714c0,1.9.459,5.347,8.875,9.286,8.416-3.939,8.875-7.387,8.875-9.286V3.233C11.294,3.233,8.875,0,8.875,0m-.53,16.95L3.628,12.117l1.413-1.21,2.548,2A28.379,28.379,0,0,1,14.407,7.05l.577.835A35.456,35.456,0,0,0,8.345,16.95" transform="translate(0 0)" fill="#18bfbf"/>
+    </g>
+  </g>
+</svg>

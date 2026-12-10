@@ -1,0 +1,638 @@
+@import "_normalize.scss";
+@import "_parameter.scss";
+
+.content_main:has(.chartOrgchartContainer) {
+  padding: 0 2.5rem !important;
+
+  @include rwd1023 {
+    background: #fff !important;
+    box-shadow: 0px 0px 15px rgb(0 0 0 / 10%) !important;
+    padding: 0 1rem !important;
+    border-radius: 8px !important;
+  }
+
+  &.none_department{
+    .chartTitle{
+      background: #ebebeb !important;
+      border: 2px #7d7d7d dashed;
+      color: #707070 !important;
+
+      .editInput {
+        color: #707070 !important;
+        background: #ebebeb !important;
+        
+        &::placeholder{
+          color: rgba(#707070,0.5) !important;
+        }
+      }
+    }
+
+    .tree_tool_box{
+      .add,.delete{
+        display: none !important;
+      }
+    }
+  }
+
+  .chartOrgchartContainer {
+    width: 100%;
+    border: none;
+    overflow: auto;
+    padding: 2.5rem 0;
+
+    @include rwd1023 {
+      padding: 1rem 0;
+    }
+
+    &::-webkit-scrollbar {
+      width: 0.625rem;
+      height: 0.625rem;
+    }
+
+    .chartOrgchart {
+      padding: 0;
+
+      table {
+        margin: 0;
+
+        tbody {
+          tr {
+            &.nodes {
+              td {
+                .chartNode {
+                  border: none;
+                  border-radius: 0;
+                  max-width: unset !important;
+                  position: relative;
+                  height: auto;
+                  min-width: 160px !important;
+                  margin: 0 0.25rem;
+                  transition: transform 0.3s ease;
+                  cursor: pointer;
+
+                  @include rwd1023 {
+                    min-width: 120px !important;
+                  }
+
+                  &:hover {
+                    box-shadow: none;
+                    transform: scale(1.05);
+                  }
+
+                  // &#first{
+                  //     .edit,.delete{
+                  //       display: none;
+                  //   }
+                  // }
+
+                  .chartTitle {
+                    position: relative;
+                    background: #d7e9fb;
+                    color: #2c539e;
+                    font-size: $F16;
+                    font-weight: bold;
+                    padding: 0 1.25rem;
+                    border-radius: 0.25rem;
+                    pointer-events: none;
+                    height: 100%;
+                    min-height: 50px;
+                    border-radius: 8px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    p {
+                      margin: 0 !important;
+                      display: inline;
+
+                      .editInput {
+                        position: absolute;
+                        top: 50%;
+                        left: 1.25rem;
+                        height: 20px;
+                        width: calc(100% - 2.5rem);
+                        border: none;
+                        border-radius: 0;
+                        pointer-events: all;
+                        color: #2c539e;
+                        padding: 0;
+                        transform: translateY(-50%);
+                        background: #d7e9fb;
+                        font-size: $F16;
+
+                        &::placeholder{
+                          color: rgba(#2c539e,0.5);
+                        }
+
+                        @include rwd1023 {
+                          height: 18px;
+                        }
+                      }
+                    }
+
+                    @include rwd1023 {
+                      padding: 0.5rem 1rem;
+                    }
+                  }
+
+                  .chartContent {
+                    display: none;
+                  }
+
+                  .tree_tool_box {
+                    width: 100%;
+                    height: 0;
+                    border-radius: 8px;
+                    box-shadow: 0px 5px 10px rgba(#000, 0.2);
+                    padding: 0 1.5rem;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 0 0.5rem;
+                    overflow: hidden;
+                    transition: height 0.3s ease, padding-top 0.3s ease,
+                      padding-bottom 0.3s ease;
+                    cursor: default;
+                    min-width: 154px;
+
+                    &.focus {
+                      height: 54px;
+                      padding: 0.75rem 1.5rem;
+                    }
+
+                    a {
+                      display: block;
+                      width: 30px;
+                      height: 30px;
+                      transition: background 0.3s ease;
+
+                      &.add {
+                        background: url("@/assets/img/icon/tree_add.svg")
+                          no-repeat;
+                        background-size: 100%;
+
+                        &:hover {
+                          background: url("@/assets/img/icon/tree_add_d.svg")
+                            no-repeat;
+                          background-size: 100%;
+                        }
+                      }
+
+                      &.edit {
+                        background: url("@/assets/img/icon/tree_edit.svg")
+                          no-repeat;
+                        background-size: 100%;
+
+                        &:hover {
+                          background: url("@/assets/img/icon/tree_edit_d.svg")
+                            no-repeat;
+                          background-size: 100%;
+                        }
+                      }
+
+                      &.delete {
+                        background: url("@/assets/img/icon/tree_delete.svg")
+                          no-repeat;
+                        background-size: 100%;
+
+                        &:hover {
+                          background: url("@/assets/img/icon/tree_delete_d.svg")
+                            no-repeat;
+                          background-size: 100%;
+                        }
+                      }
+
+                      &.check {
+                        background: url("@/assets/img/icon/tree_check.svg")
+                          no-repeat;
+                        background-size: 100%;
+
+                        &:hover {
+                          background: url("@/assets/img/icon/tree_check_d.svg")
+                            no-repeat;
+                          background-size: 100%;
+                        }
+                      }
+
+                      &.close {
+                        background: url("@/assets/img/icon/tree_close.svg")
+                          no-repeat;
+                        background-size: 100%;
+
+                        &:hover {
+                          background: url("@/assets/img/icon/tree_close_d.svg")
+                            no-repeat;
+                          background-size: 100%;
+                        }
+                      }
+                    }
+                  }
+
+                  // .edit_box {
+                  //   display: flex;
+                  //   flex-direction: column;
+                  //   position: absolute;
+                  //   top: 0;
+                  //   left: 0;
+
+                  //   input {
+                  //     height: 36px;
+                  //     border-radius: 0;
+                  //     background: $C_DARK_NAV;
+                  //     border: 0;
+                  //     color: #fff;
+                  //   }
+
+                  //   .edit_btn_box {
+                  //     height: 16px;
+                  //     display: flex;
+
+                  //     .edit_btn {
+                  //       display: block;
+                  //       width: 50%;
+                  //       height: 100%;
+                  //       background: url("@/assets/img/icon/check.svg")
+                  //         $C_BTN_GREEN no-repeat;
+                  //       background-size: 12px;
+                  //       background-position: center center;
+                  //     }
+
+                  //     .cancel_btn {
+                  //       display: block;
+                  //       width: 50%;
+                  //       height: 100%;
+                  //       background: url("@/assets/img/icon/close_w.svg")
+                  //         $C_MAIN_FONT_DEEP no-repeat;
+                  //       background-size: 12px;
+                  //       background-position: center center;
+                  //     }
+                  //   }
+                  // }
+                }
+              }
+            }
+
+            &.chartLines td {
+              .chartDownLine {
+                background: rgba(#7d7d7d, 0.3);
+              }
+
+              &.chartRightLine {
+                border-color: rgba(#7d7d7d, 0.3);
+              }
+
+              &.chartLeftLine {
+                border-color: rgba(#7d7d7d, 0.3);
+              }
+            }
+
+            // &.chartLines td {
+            //   .chartDownLine {
+            //     background: $C_DARK_NAV;
+            //   }
+
+            //   &.chartRightLine {
+            //     border-color: $C_DARK_NAV;
+            //   }
+
+            //   &.chartLeftLine {
+            //     border-color: $C_DARK_NAV;
+            //   }
+            // }
+          }
+        }
+      }
+
+      > table > tbody > tr {
+        &:nth-of-type(1),
+        &:nth-of-type(2),
+        &:nth-of-type(3) {
+          display: none;
+        }
+
+        &.nodes > td > table > tbody > tr {
+          > td > .chartNode > .chartTitle {
+            background: #2c539e;
+            color: #fff;
+            border-radius: 40px;
+
+            p .editInput {
+              background: #2c539e;
+              color: #FFF;
+              
+              &::placeholder{
+                color: rgba(#fff,0.5);
+              }
+            }
+          }
+
+          // &.chartLines {
+          //   .chartTopLine,
+          //   .chartRightLine,
+          //   .chartLeftLine {
+          //     border-color: #2c539e;
+          //   }
+
+          //   > td > div {
+          //     background: #2c539e;
+          //   }
+          // }
+
+          &.nodes > td > table > tbody > tr {
+            > td {
+              > .chartNode > .chartTitle {
+                background: #2c539e;
+                border-radius: 40px;
+                color: #fff;
+
+                p .editInput {
+                  background: #2c539e;
+                  color: #fff;
+
+                  &::placeholder{
+                    color: rgba(#fff,0.5);
+                  }
+                }
+              }
+
+              // &:nth-child(3n + 1) {
+              //   > table > tbody {
+              //     .chartLines {
+              //       .chartDownLine {
+              //         background: #715ce5;
+              //       }
+
+              //       .chartTopLine,
+              //       .chartRightLine,
+              //       .chartLeftLine {
+              //         border-color: #715ce5;
+              //       }
+              //     }
+
+              //     > tr {
+              //       > td .chartNode {
+              //         > .chartTitle {
+              //           background: #715ce5;
+
+              //           p .editInput {
+              //             background: #715ce5;
+              //           }
+              //         }
+              //       }
+
+              //       &.nodes > td > table > tbody > tr {
+              //         > td > .chartNode > .chartTitle {
+              //           border: #715ce5 1px solid;
+              //           border-radius: 40px;
+              //           color: #715ce5;
+              //           background: #fff;
+
+              //           input {
+              //             background: #fff;
+              //             color: #715ce5;
+              //           }
+              //         }
+              //         &.nodes > td > table > tbody > tr {
+              //           &.nodes > td > table > tbody > tr {
+              //             > td > .chartNode > .chartTitle {
+              //               border: #715ce5 1px solid;
+              //               border-radius: 40px;
+              //               color: #715ce5;
+              //               background: #fff;
+
+              //               input {
+              //                 background: #fff;
+              //                 color: #715ce5;
+              //               }
+              //             }
+              //             &.nodes > td > table > tbody > tr {
+              //               &.nodes > td > table > tbody > tr {
+              //                 > td > .chartNode > .chartTitle {
+              //                   border: #715ce5 1px solid;
+              //                   border-radius: 40px;
+              //                   color: #715ce5;
+              //                   background: #fff;
+
+              //                   input {
+              //                     background: #fff;
+              //                     color: #715ce5;
+              //                   }
+              //                 }
+              //               }
+              //               &.nodes > td > table > tbody > tr {
+              //                 &.nodes > td > table > tbody > tr {
+              //                   &.nodes > td > table > tbody > tr {
+              //                     > td > .chartNode > .chartTitle {
+              //                       border: #715ce5 1px solid;
+              //                       border-radius: 40px;
+              //                       color: #715ce5;
+              //                       background: #fff;
+
+              //                       input {
+              //                         background: #fff;
+              //                         color: #715ce5;
+              //                       }
+              //                     }
+              //                   }
+              //                 }
+              //               }
+              //             }
+              //           }
+              //         }
+              //       }
+              //     }
+              //   }
+              // }
+
+              // &:nth-child(3n - 1) {
+              //   > table > tbody {
+              //     .chartLines {
+              //       .chartDownLine {
+              //         background: #188fe1;
+              //       }
+
+              //       .chartTopLine,
+              //       .chartRightLine,
+              //       .chartLeftLine {
+              //         border-color: #188fe1;
+              //       }
+              //     }
+
+              //     > tr {
+              //       > td .chartNode > .chartTitle {
+              //         background: #188fe1;
+
+              //         p .editInput {
+              //           background: #188fe1;
+              //         }
+              //       }
+
+              //       &.nodes > td > table > tbody > tr {
+              //         > td > .chartNode > .chartTitle {
+              //           border: #188fe1 1px solid;
+              //           border-radius: 40px;
+              //           color: #188fe1;
+              //           background: #fff;
+
+              //           input {
+              //             background: #fff;
+              //             color: #188fe1;
+              //           }
+              //         }
+              //         &.nodes > td > table > tbody > tr {
+              //           &.nodes > td > table > tbody > tr {
+              //             > td > .chartNode > .chartTitle {
+              //               border: #188fe1 1px solid;
+              //               border-radius: 40px;
+              //               color: #188fe1;
+              //               background: #fff;
+
+              //               input {
+              //                 background: #fff;
+              //                 color: #188fe1;
+              //               }
+              //             }
+              //             &.nodes > td > table > tbody > tr {
+              //               &.nodes > td > table > tbody > tr {
+              //                 > td > .chartNode > .chartTitle {
+              //                   border: #188fe1 1px solid;
+              //                   border-radius: 40px;
+              //                   color: #188fe1;
+              //                   background: #fff;
+
+              //                   input {
+              //                     background: #fff;
+              //                     color: #188fe1;
+              //                   }
+              //                 }
+              //               }
+              //               &.nodes > td > table > tbody > tr {
+              //                 &.nodes > td > table > tbody > tr {
+              //                   &.nodes > td > table > tbody > tr {
+              //                     > td > .chartNode > .chartTitle {
+              //                       border: #188fe1 1px solid;
+              //                       border-radius: 40px;
+              //                       color: #188fe1;
+              //                       background: #fff;
+
+              //                       input {
+              //                         background: #fff;
+              //                         color: #188fe1;
+              //                       }
+              //                     }
+              //                   }
+              //                 }
+              //               }
+              //             }
+              //           }
+              //         }
+              //       }
+              //     }
+              //   }
+              // }
+
+              // &:nth-child(3n) {
+              //   > table > tbody {
+              //     .chartLines {
+              //       .chartDownLine {
+              //         background: #cb528c;
+              //       }
+
+              //       .chartTopLine,
+              //       .chartRightLine,
+              //       .chartLeftLine {
+              //         border-color: #cb528c;
+              //       }
+              //     }
+
+              //     > tr {
+              //       > td .chartNode > .chartTitle {
+              //         background: #cb528c;
+
+              //         p .editInput {
+              //           background: #cb528c;
+              //         }
+              //       }
+
+              //       &.nodes > td > table > tbody > tr {
+              //         > td > .chartNode > .chartTitle {
+              //           border: #cb528c 1px solid;
+              //           border-radius: 40px;
+              //           color: #cb528c;
+              //           background: #fff;
+
+              //           input {
+              //             background: #fff;
+              //             color: #cb528c;
+              //           }
+              //         }
+              //         &.nodes > td > table > tbody > tr {
+              //           &.nodes > td > table > tbody > tr {
+              //             > td > .chartNode > .chartTitle {
+              //               border: #cb528c 1px solid;
+              //               border-radius: 40px;
+              //               color: #cb528c;
+              //               background: #fff;
+
+              //               input {
+              //                 background: #fff;
+              //                 color: #cb528c;
+              //               }
+              //             }
+              //             &.nodes > td > table > tbody > tr {
+              //               &.nodes > td > table > tbody > tr {
+              //                 > td > .chartNode > .chartTitle {
+              //                   border: #cb528c 1px solid;
+              //                   border-radius: 40px;
+              //                   color: #cb528c;
+              //                   background: #fff;
+
+              //                   input {
+              //                     background: #fff;
+              //                     color: #cb528c;
+              //                   }
+              //                 }
+              //               }
+              //               &.nodes > td > table > tbody > tr {
+              //                 &.nodes > td > table > tbody > tr {
+              //                   &.nodes > td > table > tbody > tr {
+              //                     > td > .chartNode > .chartTitle {
+              //                       border: #cb528c 1px solid;
+              //                       border-radius: 40px;
+              //                       color: #cb528c;
+              //                       background: #fff;
+
+              //                       input {
+              //                         background: #fff;
+              //                         color: #cb528c;
+              //                       }
+              //                     }
+              //                   }
+              //                 }
+              //               }
+              //             }
+              //           }
+              //         }
+              //       }
+              //     }
+              //   }
+              // }
+            }
+
+            // &.chartLines {
+            //   .chartTopLine,
+            //   .chartRightLine,
+            //   .chartLeftLine {
+            //     border-color: #2c539e;
+            //   }
+
+            //   > td > div {
+            //     border-color: #2c539e;
+            //   }
+            // }
+          }
+        }
+      }
+    }
+  }
+}

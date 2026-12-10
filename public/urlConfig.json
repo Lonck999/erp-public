@@ -1,0 +1,6 @@
+{
+    "url": "http://api.example.com//YuninERP/api",
+    "urlQ": "http://api.example.com/YuninMgmt/api",
+    "urlB": "http://api.example.com/YuninERP/api",
+    "testUrl": "http://api.example.com/api"
+}
